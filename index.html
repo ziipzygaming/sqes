@@ -608,7 +608,7 @@
                 <p>Behind Sagbayan Public Market, Danao Road, Sagbayan, Bohol.</p>
                 <div class="map-actions">
                     <button class="map-btn" onclick="recenterMap()">Recenter Map</button>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=9.9147,124.0929" target="_blank" rel="noopener" class="map-btn primary">Go To Shop (Directions)</a>
+                    <a id="directions-btn" href="https://www.google.com/maps/dir/?api=1&destination=9.9147,124.0929" target="_blank" rel="noopener" class="map-btn primary">Go To Shop (Directions)</a>
                 </div>
             </div>
             <div id="map"></div>
@@ -755,6 +755,12 @@
         function recenterMap() {
             map.setView(shopCoords, 17, { animate: true });
             marker.openPopup();
+        }
+
+// --- AUTO-DETECT OS FOR MAPS ---
+        const isAppleDevice = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
+        if (isAppleDevice) {
+            document.getElementById('directions-btn').href = "https://maps.apple.com/?daddr=9.9147,124.0929&dirflg=d";
         }
     </script>
 </body>
